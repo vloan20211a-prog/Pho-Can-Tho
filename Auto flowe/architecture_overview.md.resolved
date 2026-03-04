@@ -1,0 +1,96 @@
+# AI Video Generation SaaS - Architecture Overview
+
+## 1. System Architecture & Tech Stack
+
+To ensure scalability, cost-efficiency, and a seamless user experience, the system is separated into three main services: the Frontend (UI), the Backend (API orchestration), and the Workers (Heavy AI/GPU process).
+
+### Frontend (User Interface)
+- **Framework**: Next.js (React) or Vite + React
+- **Styling**: Tailwind CSS + Shadcn UI (optimized for a modern dark-mode aesthetic)
+- **State Management**: Zustand (lightweight and great for complex prompt editor states)
+- **Real-Time Tracking**: WebSockets or Server-Sent Events (SSE) to display live progress bars for video rendering queues.
+- **Features**: Prompt editor with live JSON preview, drag-and-drop batch `.txt` upload, video library grid, admin dashboard.
+
+### Backend (API & Orchestration)
+- **Framework**: FastAPI (Python) or NestJS (Node.js). *FastAPI is recommended here due to its native synergy with AI/ML Python ecosystems and strong async support.*
+- **Database**: PostgreSQL (via SQLAlchemy or Prisma) for transactional data: users, subscription tiers, available credits, video metadata, and job statuses.
+- **Cache & Queue**: Redis to store job queues, manage rate limiting, and serve as the message broker for background tasks.
+- **Authentication**: JWT-based or OAuth via Supabase / Clerk to govern the freemium model and protect user libraries.
+
+### Background Workers (Heavy Processing)
+- **Task Queue**: Celery (Python) or BullMQ (Node). Reads payloads (prompts/image URLs) from Redis.
+- **Processing**: Auto-scaling GPU instances that process `text-to-video` and `image-to-video` tasks.
+- **Post-Processing**: `FFmpeg` wrapper executed inside the worker to stitch multiple generated scenes together, add transitions, overlay audio, and encode to `.mp4`.
+
+### Storage
+- **Object Storage**: AWS S3, Cloudflare R2 (recommended for zero egress fees), or MinIO. Stores raw batch texts, image uploads, and the finalized video outputs.
+
+---
+
+## 2. Full Folder Structure
+
+Below is the monorepo structure separating frontend, backend, and background workers efficiently.
+
+```text
+ai-video-saas/
+├── frontend/                 # Client Web Application
+│   ├── public/               # Static assets
+│   ├── src/
+│   │   ├── app/              # App Router (Dashboard, Editor, Queue, Admin)
+│   │   ├── components/       # UI Components (Dark UI)
+│   │   │   ├── ui/           # Primitives (Buttons, Modals, Inputs)
+│   │   │   ├── editor/       # Prompt Editor & JSON Previewer
+│   │   │   └── video/        # custom Video Player & Library grid
+│   │   ├── hooks/            # Custom hooks (useWebSockets, useJobStauts)
+│   │   ├── lib/              # Utils, API clients, Auth handlers
+│   │   ├── store/            # Zustand stores (User state, Queue state)
+│   │   └── types/            # TypeScript interfaces
+│   ├── package.json
+│   └── tailwind.config.ts    
+│
+├── backend/                  # API Orchestration Layer
+│   ├── app/
+│   │   ├── api/              # Route handlers (v1/auth, v1/videos, v1/users)
+│   │   ├── core/             # Environment, settings, security logic
+│   │   ├── crud/             # Database query operations
+│   │   ├── db/               # PostgreSQL connection and migrations (Alembic)
+│   │   ├── models/           # ORM Models (User, Video, Subscription, Job)
+│   │   ├── schemas/          # Pydantic validators (Input/Output data styles)
+│   │   ├── services/         # Payments (Stripe), S3 pre-signed URLs
+│   │   ├── worker/           # Logic pushing payload events to Redis queue
+│   │   └── main.py           # FastAPI server initialization
+│   ├── requirements.txt
+│   └── Dockerfile
+│
+├── workers/                  # GPU-based Video Generators
+│   ├── app/
+│   │   ├── ai_models/        # Wrappers around Diffusion / Video models
+│   │   ├── pipelines/        # Specific workflows (txt2vid, img2vid)
+│   │   ├── utils/
+│   │   │   ├── ffmpeg.py     # Subprocess wrapper for video stitching & compression
+│   │   │   └── s3.py         # Scripts for direct download/upload to object storage
+│   │   └── celery_worker.py  # Worker entry point consuming from Redis
+│   ├── requirements.txt
+│   └── Dockerfile.gpu        # Container configuration optimized for CUDA/GPUs
+│
+├── docker-compose.yml        # Local development stack (Postgres, Redis, API, Frontend)
+└── README.md
+```
+
+---
+
+## 3. Architecture Explanation & Workflow Optimization
+
+### Core Workflow
+1. **Upload & Request:** The user configures a scene or bulk uploads a `.txt` file. For image uploads, the frontend gets a pre-signed URL from the backend and pushes the image directly to S3.
+2. **Orchestration:** The backend checks the user's Freemium tier limits (credits/bandwidth) in PostgreSQL. If allowed, it creates a `Pending` job in PostgreSQL and dispatches the task containing S3 paths and JSON parameters to the Redis Queue.
+3. **Generation:** An available GPU worker picks up the job. 
+   - *Multi-Scene Breakdown:* The worker interprets the parsed JSON strings and generates short clips recursively.
+4. **Stitching:** Once all clips for a multi-scene prompt are done, the worker uses `FFmpeg` to stitch them together into a single fluid `.mp4` video.
+5. **Real-Time Updates:** While processing, the worker continually updates the Job's % status in Redis. The backend broadcasts these updates to the user's frontend UI via WebSockets or SSE so they see trackable progress.
+6. **Completion:** The worker uploads the final stitched video to S3, marks the Postgres DB state as `Completed`, and frees up the queue. The user can view the final product in their Video Library.
+
+### Scalability & Cost Efficiency
+- **Decoupled Workers:** By keeping heavy AI processing off your main API server, the Web API remains blazing fast. If user load spikes, you can dynamically spin up more GPU worker containers listening to the same Redis queue.
+- **Serverless/Scale-to-Zero GPUs:** To save costs, workers can be deployed on services like RunPod, Modal, or unmanaged Spot Instances that scale down to 0 when the queue is empty, ensuring you only pay for GPU compute when processing a video.
+- **Egress Focus:** Using Cloudflare R2 alongside or instead of AWS S3 can save thousands in egress bandwidth fees for a video-heavy SaaS.

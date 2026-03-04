@@ -1,0 +1,266 @@
+/* CSS Variables for Phở Gà Đà Nẵng
+   Chủ đạo: Trắng kem (#F9F6F0) - Xanh dương nhạt (#87CEEB) - Đỏ gạch (#B22222)
+*/
+:root {
+    --primary-color: #B22222; /* Đỏ gạch - ấm áp, nước dùng */
+    --secondary-color: #87CEEB; /* Xanh dương nhạt - biển Đà Nẵng */
+    --bg-color: #F9F6F0; /* Trắng kem - sạch sẽ, thanh nhã */
+    --text-color: #333333;
+    --light-gray: #e0e0e0;
+    --font-main: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Typography */
+h1, h2, h3 {
+    margin-bottom: 15px;
+}
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 10px;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--secondary-color);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(178, 34, 34, 0.3);
+}
+.btn-primary:hover {
+    background-color: #8b1a1a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(178, 34, 34, 0.4);
+}
+
+/* Navbar */
+.navbar {
+    background-color: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+.brand {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s;
+}
+.nav-links a:hover {
+    color: var(--secondary-color);
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+}
+.hero-content h1 {
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    margin-bottom: 20px;
+}
+.hero-content .slogan {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-style: italic;
+    color: var(--bg-color);
+}
+
+/* Menu Section */
+.py-5 { padding: 80px 0; }
+.bg-light { background-color: #fff; }
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+.menu-item {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+    border-bottom: 4px solid var(--secondary-color);
+}
+.menu-item:hover {
+    transform: translateY(-10px);
+}
+.menu-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.menu-info {
+    padding: 20px;
+    text-align: center;
+}
+.menu-info h3 {
+    font-size: 1.25rem;
+    color: var(--primary-color);
+}
+.menu-info p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+.price {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    background: var(--bg-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+}
+
+/* Booking Section */
+.booking-container {
+    max-width: 600px;
+}
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+.form-group input, 
+.form-group select, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+}
+.form-group input:focus, 
+.form-group select:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 5px rgba(135, 206, 235, 0.5);
+}
+.submit-btn {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 15px;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--text-color);
+    color: #fff;
+    padding: 50px 0 20px;
+    text-align: center;
+}
+.footer-info h3 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+}
+.footer-info p {
+    margin-bottom: 10px;
+}
+.social-links {
+    margin-top: 20px;
+}
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+.social-links a:hover {
+    color: var(--secondary-color);
+}
+.designer-credit {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #999;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; /* In a real app, add a hamburger menu */
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .hero-content .slogan {
+        font-size: 1.2rem;
+    }
+    .navbar .container {
+        justify-content: center;
+    }
+}

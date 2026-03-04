@@ -1,0 +1,341 @@
+/* CSS Variables for Bánh Xèo Miền Tây tại Hà Nội
+   Màu chủ đạo vàng nghệ – xanh chuối – nâu gỗ 
+*/
+:root {
+    --primary-color: #FFA500;
+    /* Vàng nghệ - bánh xèo */
+    --primary-dark: #cc8400;
+    --secondary-color: #7FFF00;
+    /* Xanh chuối - rau cỏ tươi */
+    --tertiary-color: #8B4513;
+    /* Nâu gỗ - phố cổ, mộc mạc */
+    --bg-color: #faf5e6;
+    /* Vàng nhạt tông mộc */
+    --text-color: #3e2723;
+    --light-gray: #d7ccc8;
+    --font-main: 'Roboto', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: var(--tertiary-color);
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background-color: var(--primary-color);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 8px;
+    /* Vuông vắn hơn một chút */
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(255, 165, 0, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(255, 165, 0, 0.6);
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--tertiary-color);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.brand {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    text-decoration: none;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    /* Hero Image placeholder with Unsplash */
+    background: linear-gradient(rgba(139, 69, 19, 0.6), rgba(139, 69, 19, 0.6)),
+        url('https://images.unsplash.com/photo-1548943487-a2e4b43b6852?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 0 20px;
+    border-bottom: 8px solid var(--primary-color);
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.hero-content .slogan {
+    font-size: 1.6rem;
+    margin-bottom: 30px;
+    font-style: italic;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* Menu Section */
+.py-5 {
+    padding: 80px 0;
+}
+
+.bg-light {
+    background-color: #fff8e7;
+}
+
+/* Nền vàng nhạt hơn */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.menu-item {
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(139, 69, 19, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--light-gray);
+    border-bottom: 5px solid var(--secondary-color);
+}
+
+.menu-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(139, 69, 19, 0.2);
+}
+
+.menu-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.menu-info {
+    padding: 20px;
+    text-align: center;
+}
+
+.menu-info h3 {
+    font-size: 1.3rem;
+    color: var(--tertiary-color);
+}
+
+.menu-info p {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.price {
+    display: inline-block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--tertiary-color);
+    padding: 5px 15px;
+    border-radius: 4px;
+}
+
+/* Booking Section */
+.booking-container {
+    max-width: 600px;
+    background: #fff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid var(--primary-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    color: var(--tertiary-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--light-gray);
+    border-radius: 6px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    background-color: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.2);
+    background-color: #fff;
+}
+
+.submit-btn {
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 15px;
+}
+
+/* Footer */
+.footer {
+    background-color: var(--tertiary-color);
+    color: #fff;
+    padding: 50px 0 20px;
+    text-align: center;
+}
+
+.footer-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.footer-info p {
+    margin-bottom: 10px;
+    color: #eee;
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--primary-color);
+}
+
+.designer-credit {
+    margin-top: 40px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: right;
+    padding-right: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content .slogan {
+        font-size: 1.2rem;
+    }
+
+    .navbar .container {
+        justify-content: center;
+    }
+
+    .booking-container {
+        padding: 20px;
+    }
+}
